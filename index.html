@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exigen Media | Content & Ads for Service Businesses</title>
+  <meta name="description" content="We shoot once. You post all month. Exigen Media helps local service businesses become the go-to name in their area." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --surface: rgba(255, 255, 255, 0.025);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --text: #ededed;
+      --muted: #8a8a8f;
+      --faint: #5c5c62;
+      --accent: #9ea4ff;
+      --max: 1120px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Ambient gradient blooms */
+    .bloom {
+      position: absolute;
+      pointer-events: none;
+      border-radius: 50%;
+      filter: blur(120px);
+      z-index: 0;
+    }
+    .bloom--one {
+      width: 720px; height: 520px;
+      top: -220px; left: 50%;
+      transform: translateX(-60%);
+      background: radial-gradient(closest-side, rgba(88, 92, 220, 0.22), transparent);
+    }
+    .bloom--two {
+      width: 560px; height: 460px;
+      top: 80px; right: -180px;
+      background: radial-gradient(closest-side, rgba(140, 82, 200, 0.14), transparent);
+    }
+    .bloom--three {
+      width: 800px; height: 500px;
+      bottom: 380px; left: 50%;
+      transform: translateX(-50%);
+      background: radial-gradient(closest-side, rgba(80, 90, 200, 0.10), transparent);
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Nav */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(10, 10, 10, 0.6);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .logo {
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 10px 18px;
+      border-radius: 8px;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .btn--primary {
+      background: var(--text);
+      color: #0a0a0a;
+    }
+    .btn--primary:hover { background: #ffffff; }
+    .btn--ghost {
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+    }
+    .btn--ghost:hover { border-color: rgba(255,255,255,0.28); }
+    .btn--small { padding: 7px 14px; font-size: 13px; }
+    .arrow { transition: transform 0.2s ease; }
+    .btn:hover .arrow { transform: translateX(2px); }
+
+    /* Hero */
+    .hero {
+      padding: 140px 0 120px;
+      text-align: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 13px;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 14px;
+      margin-bottom: 32px;
+      background: var(--surface);
+    }
+    .hero h1 {
+      font-size: clamp(40px, 6.4vw, 76px);
+      font-weight: 600;
+      line-height: 1.04;
+      letter-spacing: -0.035em;
+      max-width: 920px;
+      margin: 0 auto;
+      background: linear-gradient(180deg, #ffffff 0%, #b4b4ba 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero p {
+      font-size: clamp(17px, 1.6vw, 19px);
+      color: var(--muted);
+      max-width: 560px;
+      margin: 28px auto 0;
+    }
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 44px;
+      flex-wrap: wrap;
+    }
+
+    /* Section shared */
+    section { position: relative; }
+    .section { padding: 120px 0; border-top: 1px solid var(--border); }
+    .section-label {
+      font-size: 13px;
+      color: var(--faint);
+      letter-spacing: 0.02em;
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-size: clamp(30px, 3.6vw, 44px);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      max-width: 620px;
+    }
+
+    /* Results */
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 56px;
+    }
+    .result {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 280px;
+      position: relative;
+      overflow: hidden;
+    }
+    .result::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(400px circle at 0% 0%, rgba(120, 110, 230, 0.07), transparent 60%);
+      pointer-events: none;
+    }
+    .result-channel {
+      font-size: 12px;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 10px;
+      align-self: flex-start;
+    }
+    .result-stat {
+      font-size: clamp(40px, 4.6vw, 60px);
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      margin-top: 48px;
+    }
+    .result-timeframe {
+      color: var(--muted);
+      font-size: 16px;
+      margin-top: 10px;
+    }
+    .result-client {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* How it works */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin-top: 56px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .step {
+      padding: 36px 32px 44px;
+      background: var(--surface);
+    }
+    .step + .step { border-left: 1px solid var(--border); }
+    .step-num {
+      font-size: 13px;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 56px;
+      display: block;
+    }
+    .step p {
+      font-size: 19px;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      line-height: 1.35;
+    }
+
+    /* CTA */
+    .cta {
+      text-align: center;
+      padding: 140px 0;
+      border-top: 1px solid var(--border);
+    }
+    .cta h2 {
+      font-size: clamp(30px, 4vw, 50px);
+      font-weight: 600;
+      letter-spacing: -0.035em;
+      line-height: 1.1;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .cta p {
+      color: var(--muted);
+      font-size: 18px;
+      max-width: 520px;
+      margin: 20px auto 0;
+    }
+    .cta .btn { margin-top: 40px; }
+
+    /* FAQ */
+    .faq-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 64px;
+    }
+    .faq-list { border-top: 1px solid var(--border); }
+    details { border-bottom: 1px solid var(--border); }
+    summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 24px 0;
+      font-size: 17px;
+      font-weight: 500;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    .plus {
+      width: 12px; height: 12px;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .plus::before, .plus::after {
+      content: "";
+      position: absolute;
+      background: var(--muted);
+      left: 50%; top: 50%;
+      transform: translate(-50%, -50%);
+      transition: transform 0.2s ease;
+    }
+    .plus::before { width: 12px; height: 1.5px; }
+    .plus::after { width: 1.5px; height: 12px; }
+    details[open] .plus::after { transform: translate(-50%, -50%) scaleY(0); }
+    details p {
+      color: var(--muted);
+      padding: 0 40px 26px 0;
+      max-width: 560px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 0;
+      font-size: 13px;
+      color: var(--faint);
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      html { scroll-behavior: auto; }
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .results-grid { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr; }
+      .step + .step { border-left: none; border-top: 1px solid var(--border); }
+      .step-num { margin-bottom: 28px; }
+      .faq-wrap { grid-template-columns: 1fr; gap: 40px; }
+      .nav-links a:not(.btn) { display: none; }
+      .hero { padding: 100px 0 90px; }
+      .section, .cta { padding: 90px 0; }
+      .result { padding: 32px; min-height: 240px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bloom bloom--one" aria-hidden="true"></div>
+  <div class="bloom bloom--two" aria-hidden="true"></div>
+  <div class="bloom bloom--three" aria-hidden="true"></div>
+
+  <nav>
+    <div class="container nav-inner">
+      <a href="#" class="logo">Exigen Media</a>
+      <div class="nav-links">
+        <a href="#results">Results</a>
+        <a href="#process">Process</a>
+        <a href="#faq">FAQ</a>
+        <a href="#book" class="btn btn--primary btn--small">Book a Call</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <header class="hero">
+      <div class="container">
+        <span class="eyebrow reveal">Content &amp; Ads for Service Businesses</span>
+        <h1 class="reveal">By the time your next lead calls, they already know you.</h1>
+        <p class="reveal">We shoot once. You post all month. Local service businesses become the go-to name in their area.</p>
+        <div class="hero-actions reveal">
+          <a href="#book" class="btn btn--primary">Book a Call <span class="arrow">&rarr;</span></a>
+          <a href="#results" class="btn btn--ghost">See results</a>
+        </div>
+      </div>
+    </header>
+
+    <section id="results" class="section">
+      <div class="container">
+        <div class="section-label reveal">Results</div>
+        <h2 class="section-title reveal">Real numbers from real local businesses.</h2>
+        <div class="results-grid">
+          <article class="result reveal">
+            <span class="result-channel">Paid Ads</span>
+            <div>
+              <div class="result-stat">107 leads</div>
+              <div class="result-timeframe">in 7 days</div>
+            </div>
+            <div class="result-client">Hydra Clean</div>
+          </article>
+          <article class="result reveal">
+            <span class="result-channel">Organic</span>
+            <div>
+              <div class="result-stat">Booked all year</div>
+              <div class="result-timeframe">organic</div>
+            </div>
+            <div class="result-client">Schmitt&rsquo;s Mobile Detailing</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="process" class="section">
+      <div class="container">
+        <div class="section-label reveal">How it works</div>
+        <h2 class="section-title reveal">One shoot. A month of content.</h2>
+        <div class="steps reveal">
+          <div class="step">
+            <span class="step-num">01</span>
+            <p>We plan and shoot your content.</p>
+          </div>
+          <div class="step">
+            <span class="step-num">02</span>
+            <p>We cut and deliver videos all month.</p>
+          </div>
+          <div class="step">
+            <span class="step-num">03</span>
+            <p>You post or we run them as ads.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="book" class="cta">
+      <div class="container">
+        <h2 class="reveal">Your business could be next.</h2>
+        <p class="reveal">Book a quick call &mdash; we&rsquo;ll show you exactly how it works.</p>
+        <a href="#book" class="btn btn--primary reveal">Book a Call <span class="arrow">&rarr;</span></a>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <div class="container faq-wrap">
+        <div>
+          <div class="section-label reveal">FAQ</div>
+          <h2 class="section-title reveal">Questions, answered.</h2>
+        </div>
+        <div class="faq-list reveal">
+          <details>
+            <summary>How much does it cost? <span class="plus" aria-hidden="true"></span></summary>
+            <p>Depends on content volume and ad spend. We&rsquo;ll give you a price on the call.</p>
+          </details>
+          <details>
+            <summary>What businesses do you work with? <span class="plus" aria-hidden="true"></span></summary>
+            <p>Local service businesses: detailing, cleaning, HVAC, landscaping, contractors.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; <span id="year"></span> Exigen Media</span>
+      <span>Content &amp; Ads for Service Businesses</span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+  </script>
+</body>
+</html>
